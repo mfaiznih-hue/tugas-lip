@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nokia 3310 - Snake II Retro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Gaya Dasar & Pencegahan Zoom/Scroll di Mobile */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            margin: 0;
+            padding: 8px;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .font-lcd {
+            font-family: 'Silkscreen', 'VT323', monospace;
+        }
+
+        /* Bodi Utama HP Nokia 3310 Jadul */
+        .nokia-body {
+            width: 100%;
+            max-width: 340px;
+            background: linear-gradient(145deg, #323c52 0%, #1f2636 55%, #161b26 100%);
+            border-radius: 44px 44px 54px 54px;
+            padding: 16px 18px 24px 18px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.85),
+                inset 0 3px 6px rgba(255, 255, 255, 0.22),
+                inset 0 -6px 12px rgba(0, 0, 0, 0.7),
+                0 0 0 3px #11151f;
+            position: relative;
+        }
+
+        /* Bingkai Abu-abu Perak Khas Casing Depan Nokia 3310 */
+        .nokia-faceplate {
+            background: linear-gradient(180deg, #d8dde6 0%, #b8c0ce 45%, #9aa3b2 100%);
+            border-radius: 32px 32px 42px 42px;
+            padding: 12px 14px 16px 14px;
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.85),
+                inset 0 -3px 6px rgba(30, 41, 59, 0.5),
+                0 4px 10px rgba(0, 0, 0, 0.5);
+            border: 2px solid #475569;
+        }
+
+        /* Lubang Speaker Earpiece Atas */
+        .earpiece {
+            width: 54px;
+            height: 7px;
+            background: #1e293b;
+            border-radius: 999px;
+            margin: 0 auto 6px auto;
+            box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            padding: 0 6px;
+        }
+
+        .earpiece span {
+            width: 3px;
+            height: 3px;
+            background: #090d16;
+            border-radius: 50%;
+        }
+
+        /* Pelat Logo NOKIA */
+        .nokia-logo-badge {
+            background: #1e2533;
+            color: #e2e8f0;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 4px;
+            margin: 0 auto 8px auto;
+            width: fit-content;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.6);
+        }
+
+        /* Bezel Hitam Kaca Layar LCD */
+        .lcd-bezel {
+            background: #181c24;
+            border-radius: 14px 14px 18px 18px;
+            padding: 10px;
+            box-shadow:
+                inset 0 3px 8px rgba(0, 0, 0, 0.95),
+                0 1px 1px rgba(255, 255, 255, 0.65);
+        }
+
+        /* Layar LCD Monokrom Putih Kekuningan & Piksel Hitam */
+        .lcd-screen {
+            background-color: #dce0a6;
+            background-image:
+                linear-gradient(rgba(22, 26, 16, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(22, 26, 16, 0.06) 1px, transparent 1px);
+            background-size: 4px 4px;
+            border: 3px solid #232818;
+            border-radius: 4px;
+            box-shadow:
+                inset 0 3px 8px rgba(45, 52, 24, 0.45),
+                inset 0 0 18px rgba(130, 140, 75, 0.35);
+            color: #161a10;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efek Pantulan Kaca Tipis di Layar */
+        .lcd-screen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 35%;
+            background: linear-gradient(180deg, rgba(255, 255, 235, 0.18) 0%, rgba(255, 255, 235, 0) 100%);
+            pointer-events: none;
+        }
+
+        /* Tombol Navigasi Tengah Khas Nokia (Navi Key) */
+        .navi-btn {
+            background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 100%);
+            border: 1.5px solid #64748b;
+            box-shadow: 0 3px 0 #475569, 0 4px 6px rgba(0, 0, 0, 0.35);
+            transition: transform 0.06s ease, box-shadow 0.06s ease;
+            cursor: pointer;
+        }
+
+        .navi-btn:active, .navi-btn.pressed {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #475569, 0 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Tombol Keypad Angka Jadul */
+        .keypad-btn {
+            background: linear-gradient(180deg, #e2e8f0 0%, #bcc6d6 85%, #9ea9bc 100%);
+            border: 1.5px solid #526075;
+            border-radius: 12px 12px 16px 16px;
+            box-shadow:
+                0 3.5px 0 #3f4b5e,
+                0 5px 7px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            color: #1e293b;
+            transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.06s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .keypad-btn:active, .keypad-btn.pressed {
+            transform: translateY(3px);
+            box-shadow:
+                0 0.5px 0 #3f4b5e,
+                0 1px 2px rgba(0, 0, 0, 0.5),
+                inset 0 2px 4px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+        }
+
+        /* Highlight khusus tombol kontrol game aktif (2, 4, 5, 6, 7, 8) */
+        .keypad-btn.game-key {
+            border-color: #334155;
+        }
+
+        /* Scrollbar tersembunyi untuk layar petunjuk kecil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bar Atas Kecil di Luar HP: Tombol Suara & Info Singkat -->
+    <div class="w-full max-w-[340px] flex items-center justify-between mb-2 px-1">
+        <span class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Nokia 3310 Classic</span>
+        <button id="mute-btn" class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200 hover:bg-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+            <span id="mute-icon">🔊</span>
+            <span id="mute-label">Suara Aktif</span>
+        </button>
+    </div>
+
+    <!-- Bodi HP Nokia Jadul -->
+    <main class="nokia-body">
+        <div class="nokia-faceplate">
+            <!-- Earpiece -->
+            <div class="earpiece" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Logo NOKIA -->
+            <div class="nokia-logo-badge">NOKIA</div>
+
+            <!-- Bingkai Layar LCD -->
+            <div class="lcd-bezel">
+                <div class="lcd-screen w-full aspect-square flex flex-col justify-between p-1.5">
+                    
+                    <!-- Header Skor & High Score di Dalam Layar LCD -->
+                    <div class="flex items-center justify-between border-b-2 border-[#161a10] pb-1 px-1 font-lcd text-[11px] sm:text-xs font-bold tracking-tight z-10">
+                        <div class="flex items-center gap-1">
+                            <span>SKOR:</span>
+                            <span id="lcd-score">0000</span>
+                        </div>
+                        <div id="lcd-status-badge" class="text-[10px] px-1 bg-[#161a10] text-[#dce0a6] hidden">
+                            PAUSE
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span>HI:</span>
+                            <span id="lcd-highscore">0000</span>
+                        </div>
+                    </div>
+
+                    <!-- Area Utama Canvas Game (Arena Persegi Kosong Tanpa Hambatan) -->
+                    <div class="relative flex-1 w-full flex items-center justify-center my-1 overflow-hidden">
+                        <canvas id="snakeCanvas" class="block w-full h-full"></canvas>
+
+                        <!-- LAYAR 1: PETUNJUK SEBELUM MULAI -->
+                        <div id="screen-instructions" class="absolute inset-0 bg-[#dce0a6] flex flex-col justify-between p-2 text-[#161a10] z-20">
+                            <div class="text-center border-b border-[#161a10] pb-1">
+                                <h1 class="font-lcd text-sm font-bold tracking-wider">SNAKE PIXEL</h1>
+                                <p class="font-lcd text-[9px] mt-0.5">PETUNJUK (SPEED 0.7x)</p>
+                            </div>
+
+                            <div class="font-lcd text-[9.5px] leading-snug space-y-1 my-auto py-1">
+                                <div class="flex justify-between">
+                                    <span>[2] Atas</span>
+                                    <span>[8] Bawah</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>[4] Kiri</span>
+                                    <span>[6] Kanan</span>
+                                </div>
+                                <div class="flex justify-between border-t border-dashed border-[#161a10]/50 pt-1">
+                                    <span>[5] Mulai</span>
+                                    <span>[7] Pause</span>
+                                </div>
+                                <p class="text-[8.5px] pt-1 leading-tight">
+                                    • Makan bola: <b>+240</b> poin & memanjang.<br>
+                                    • Tembus tepi kotak (muncul di sisi lawan).<br>
+                                    • Arah berlawanan terkunci & jangan tabrak tubuh sendiri!
+                                </p>
+                            </div>
+
+                            <div class="bg-[#161a10] text-[#dce0a6] text-center py-1 px-1 font-lcd text-[10px] animate-pulse">
+                                TEKAN ANGKA [5] MULAI
+                            </div>
+                        </div>
+
+                        <!-- LAYAR 2: PAUSE OVERLAY -->
+                        <div id="screen-pause" class="hidden absolute inset-0 bg-[#dce0a6]/90 flex flex-col items-center justify-center p-2 text-center text-[#161a10] z-20">
+                            <div class="border-2 border-[#161a10] bg-[#dce0a6] px-3 py-2 shadow-sm">
+                                <p class="font-lcd text-sm font-bold">DIJEDA</p>
+                                <p class="font-lcd text-[9px] mt-1">Tekan [7] Lanjut</p>
+                            </div>
+                        </div>
+
+                        <!-- LAYAR 3: GAME OVER & HASIL SKOR AKHIR -->
+                        <div id="screen-gameover" class="hidden absolute inset-0 bg-[#dce0a6]/95 flex flex-col items-center justify-between p-2 text-center text-[#161a10] z-20">
+                            <div class="w-full border-b-2 border-[#161a10] pb-1">
+                                <p class="font-lcd text-sm font-bold">GAME OVER!</p>
+                                <p id="gameover-reason" class="font-lcd text-[8.5px]">MENABRAK TUBUH SENDIRI</p>
+                            </div>
+
+                            <div class="font-lcd text-[9.5px] leading-snug space-y-1 my-auto py-1">
+                                <div class="flex justify-between">
+                                    <span>[2] Atas</span>
+                                    <span>[8] Bawah</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>[4] Kiri</span>
+                                    <span>[6] Kanan</span>
+                                </div>
+                                <div class="flex justify-between border-t border-dashed border-[#161a10]/50 pt-1">
+                                    <span>[5] Mulai</span>
+                                    <span>[7] Pause</span>
+                                </div>
+                                <p class="text-[8.5px] pt-1 leading-tight">
+                                    • Makan bola: <b>+240</b> poin & ular memanjang.<br>
+                                    • Arah berlawanan terkunci (misal: ke atas, tombol <b>8</b> nonaktif).<br>
+                                    • Jangan tabrak tubuh sendiri atau tepi arena!
+                                </p>
+                            </div>
+
+                            <div class="bg-[#161a10] text-[#dce0a6] text-center py-1 px-1 font-lcd text-[10px] animate-pulse">
+                                TEKAN ANGKA [5] MULAI
+                            </div>
+                        </div>
+
+                        <!-- LAYAR 2: PAUSE OVERLAY -->
+                        <div id="screen-pause" class="hidden absolute inset-0 bg-[#dce0a6]/90 flex flex-col items-center justify-center p-2 text-center text-[#161a10] z-20">
+                            <div class="border-2 border-[#161a10] bg-[#dce0a6] px-3 py-2 shadow-sm">
+                                <p class="font-lcd text-sm font-bold">DIJEDA</p>
+                                <p class="font-lcd text-[9px] mt-1">Tekan [7] Lanjut</p>
+                            </div>
+                        </div>
+
+                        <!-- LAYAR 3: GAME OVER & HASIL SKOR AKHIR -->
+                        <div id="screen-gameover" class="hidden absolute inset-0 bg-[#dce0a6]/95 flex flex-col items-center justify-between p-2 text-center text-[#161a10] z-20">
+                            <div class="w-full border-b-2 border-[#161a10] pb-1">
+                                <p class="font-lcd text-sm font-bold">GAME OVER!</p>
+                                <p id="gameover-reason" class="font-lcd text-[8.5px]">MENABRAK TUBUH / TEPI</p>
+                            </div>
+
+                            <div class="w-full font-lcd text-[10px] space-y-1.5 my-auto">
+                                <div id="new-highscore-banner" class="hidden bg-[#161a10] text-[#dce0a6] py-0.5 px-1 text-[9px]">
+                                    ★ REKOR BARU! ★
+                                </div>
+                                <div class="flex justify-between px-2">
+                                    <span>SKOR AKHIR:</span>
+                                    <span id="final-score" class="font-bold">0</span>
+                                </div>
+                                <div class="flex justify-between px-2">
+                                    <span>BOLA DIMAKAN:</span>
+                                    <span id="final-balls" class="font-bold">0</span>
+                                </div>
+                                <div class="flex justify-between px-2 border-t border-[#161a10]/40 pt-1">
+                                    <span>HIGH SCORE:</span>
+                                    <span id="final-highscore" class="font-bold">0</span>
+                                </div>
+                            </div>
+
+                            <div class="w-full bg-[#161a10] text-[#dce0a6] py-1 px-1 font-lcd text-[9.5px] animate-pulse">
+                                TEKAN [5] MAIN LAGI
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Ikon Baterai & Sinyal Mini Khas Nokia -->
+                    <div class="flex items-center justify-between px-1 pt-0.5 border-t border-[#161a10]/30 font-lcd text-[8px] opacity-80">
+                        <span>SPD 0.7x</span>
+                        <span id="lcd-dir-indicator">ARAH: KANAN</span>
+                        <span>BATERAI ▮▮▮▮</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Tombol Navigasi Menu Nokia (Navi Key, C, Up/Down) -->
+            <div class="mt-3 mb-2.5 flex items-center justify-between px-1">
+                <!-- Tombol C (Clear / Pause shortcut) -->
+                <button type="button" data-key="7" class="navi-btn w-12 h-8 rounded-tl-xl rounded-bl-2xl rounded-tr-md rounded-br-md flex items-center justify-center font-bold text-xs text-slate-700" title="Tombol C (Pause [7])">
+                    C
+                </button>
+
+                <!-- Tombol Tengah Biru Khas Nokia 3310 (Navi Key -> Mulai [5]) -->
+                <button type="button" data-key="5" class="navi-btn w-24 h-9 rounded-2xl flex flex-col items-center justify-center border-2 border-sky-700" title="Tombol Menu / Mulai [5]">
+                    <span class="w-8 h-1 bg-sky-600 rounded-full mb-0.5"></span>
+                    <span class="text-[9px] font-bold text-slate-700 tracking-wider">MULAI [5]</span>
+                </button>
+
+                <!-- Tombol Panah Naik/Turun Khas Nokia -->
+                <div class="flex gap-1">
+                    <button type="button" data-key="2" class="navi-btn w-7 h-8 rounded-l-lg rounded-r-sm flex items-center justify-center text-[10px] font-bold text-slate-700" title="Atas [2]">
+                        ▲
+                    </button>
+                    <button type="button" data-key="8" class="navi-btn w-7 h-8 rounded-r-lg rounded-l-sm flex items-center justify-center text-[10px] font-bold text-slate-700" title="Bawah [8]">
+                        ▼
+                    </button>
+                </div>
+            </div>
+
+            <!-- Keypad Numerik 1-9, *, 0, # Khas Nokia Jadul -->
+            <div class="grid grid-cols-3 gap-x-2.5 gap-y-2 px-1">
+                <!-- Baris 1 -->
+                <button type="button" data-key="1" class="keypad-btn h-10 flex items-center justify-between px-2.5">
+                    <span class="text-sm font-extrabold">1</span>
+                    <span class="text-[9px] font-semibold text-slate-500">oo</span>
+                </button>
+                <button type="button" data-key="2" class="keypad-btn game-key h-10 flex items-center justify-between px-2.5 ring-1 ring-slate-500/40">
+                    <span class="text-sm font-extrabold text-slate-950">2</span>
+                    <div class="flex flex-col items-end leading-none">
+                        <span class="text-[8px] font-bold text-slate-700">abc</span>
+                        <span class="text-[9px] font-extrabold text-sky-800">▲</span>
+                    </div>
+                </button>
+                <button type="button" data-key="3" class="keypad-btn h-10 flex items-center justify-between px-2.5">
+                    <span class="text-sm font-extrabold">3</span>
+                    <span class="text-[9px] font-semibold text-slate-500">def</span>
+                </button>
+
+                <!-- Baris 2 -->
+                <button type="button" data-key="4" class="keypad-btn game-key h-10 flex items-center justify-between px-2.5 ring-1 ring-slate-500/40">
+                    <span class="text-sm font-extrabold text-slate-950">4</span>
+                    <div class="flex flex-col items-end leading-none">
+                        <span class="text-[8px] font-bold text-slate-700">ghi</span>
+                        <span class="text-[9px] font-extrabold text-sky-800">◄</span>
+                    </div>
+                </button>
+                <button type="button" data-key="5" class="keypad-btn game-key h-10 flex items-center justify-between px-2.5 ring-1 ring-emerald-700/50">
+                    <span class="text-sm font-extrabold text-emerald-950">5</span>
+                    <div class="flex flex-col items-end leading-none">
+                        <span class="text-[8px] font-bold text-slate-700">jkl</span>
+                        <span class="text-[8px] font-extrabold text-emerald-800">PLAY</span>
+                    </div>
+                </button>
+                <button type="button" data-key="6" class="keypad-btn game-key h-10 flex items-center justify-between px-2.5 ring-1 ring-slate-500/40">
+                    <span class="text-sm font-extrabold text-slate-950">6</span>
+                    <div class="flex flex-col items-end leading-none">
+                        <span class="text-[8px] font-bold text-slate-700">mno</span>
+                        <span class="text-[9px] font-extrabold text-sky-800">►</span>
+                    </div>
+                </button>
+
+                <!-- Baris 3 -->
+                <button type="button" data-key="7" class="keypad-btn game-key h-10 flex items-center justify-between px-2.5 ring-1 ring-amber-700/40">
+                    <span class="text-sm font-extrabold text-slate-950">7</span>
+                    <div class="flex flex-col items-end leading-none">
+                        <span class="text-[8px] font-bold text-slate-700">pqrs</span>
+                        <span class="text-[8px] font-extrabold text-amber-800">PAUSE</span>
+                    </div>
+                </button>
+                <button type="button" data-key="8" class="keypad-btn game-key h-10 flex items-center justify-between px-2.5 ring-1 ring-slate-500/40">
+                    <span class="text-sm font-extrabold text-slate-950">8</span>
+                    <div class="flex flex-col items-end leading-none">
+                        <span class="text-[8px] font-bold text-slate-700">tuv</span>
+                        <span class="text-[9px] font-extrabold text-sky-800">▼</span>
+                    </div>
+                </button>
+                <button type="button" data-key="9" class="keypad-btn h-10 flex items-center justify-between px-2.5">
+                    <span class="text-sm font-extrabold">9</span>
+                    <span class="text-[9px] font-semibold text-slate-500">wxyz</span>
+                </button>
+
+                <!-- Baris 4 -->
+                <button type="button" data-key="*" class="keypad-btn h-10 flex items-center justify-between px-2.5">
+                    <span class="text-base font-extrabold leading-none pt-1">*</span>
+                    <span class="text-[9px] font-semibold text-slate-500">+</span>
+                </button>
+                <button type="button" data-key="0" class="keypad-btn h-10 flex items-center justify-between px-2.5">
+                    <span class="text-sm font-extrabold">0</span>
+                    <span class="text-[9px] font-semibold text-slate-500">␣</span>
+                </button>
+                <button type="button" data-key="#" class="keypad-btn h-10 flex items-center justify-between px-2.5">
+                    <span class="text-sm font-extrabold">#</span>
+                    <span class="text-[9px] font-semibold text-slate-500">⇧</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Catatan Kontrol Keyboard untuk Pengguna Desktop -->
+    <p class="mt-2.5 text-[11px] text-slate-400 text-center max-w-[340px]">
+        Klik keypad HP di atas atau gunakan tombol angka keyboard <b class="text-slate-200">2, 4, 6, 8, 5, 7</b>.
+    </p>
+
+    <script>
+        /**
+         * NOKIA 3310 RETRO SNAKE GAME
+         * Tema: Layar LCD Putih Kekuningan (#dce0a6) & Piksel Hitam Pekat (#161a10)
+         * Kontrol: Keypad Nokia Jadul (2=Atas, 4=Kiri, 6=Kanan, 8=Bawah, 5=Mulai, 7=Pause)
+         */
+
+        // ==========================================
+        // 1. KONFIGURASI WARNA & KONSTANTA GAME
+        // ==========================================
+        const LCD_BG_COLOR = '#dce0a6';     // Putih kekuningan LCD klasik
+        const PIXEL_DARK = '#161a10';       // Hitam pekat piksel Nokia
+        const PIXEL_FAINT = 'rgba(22, 26, 16, 0.12)'; // Grid halus latar LCD
+
+        const GRID_SIZE = 20;               // Arena persegi 20x20 grid kosong tanpa hambatan
+        const POINTS_PER_BALL = 240;        // +240 poin setiap kali memakan bola
+        const SPEED_MULTIPLIER = 0.7;       // Kecepatan gerak ular 0.7x
+        const STANDARD_MOVE_INTERVAL = 165; // Interval standar (1.0x)
+        const BASE_MOVE_INTERVAL = Math.round(STANDARD_MOVE_INTERVAL / SPEED_MULTIPLIER); // ~236ms per langkah (0.7x)
+
+        // ==========================================
+        // 2. ELEMEN DOM & STATE GAME
+        // ==========================================
+        const canvas = document.getElementById('snakeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const lcdScoreEl = document.getElementById('lcd-score');
+        const lcdHighScoreEl = document.getElementById('lcd-highscore');
+        const lcdStatusBadge = document.getElementById('lcd-status-badge');
+        const lcdDirIndicator = document.getElementById('lcd-dir-indicator');
+
+        const screenInstructions = document.getElementById('screen-instructions');
+        const screenPause = document.getElementById('screen-pause');
+        const screenGameover = document.getElementById('screen-gameover');
+
+        const finalScoreEl = document.getElementById('final-score');
+        const finalBallsEl = document.getElementById('final-balls');
+        const finalHighScoreEl = document.getElementById('final-highscore');
+        const newHighScoreBanner = document.getElementById('new-highscore-banner');
+        const gameoverReasonEl = document.getElementById('gameover-reason');
+
+        const muteBtn = document.getElementById('mute-btn');
+        const muteIcon = document.getElementById('mute-icon');
+        const muteLabel = document.getElementById('mute-label');
+
+        // State Utama Game
+        let gameState = 'INSTRUCTIONS'; // 'INSTRUCTIONS', 'PLAYING', 'PAUSED', 'GAMEOVER'
+        let snake = [];
+        let currentDir = { x: 1, y: 0 }; // Arah gerak aktual saat ini (mulai ke kanan)
+        let inputQueue = [];             // Antrean input agar belokan cepat tetap akurat & tidak menabrak leher
+        let ball = { x: 14, y: 10 };
+        let score = 0;
+        let ballsEaten = 0;
+        let highScore = parseInt(localStorage.getItem('nokiaSnakeHighScore') || '0', 10);
+        let soundEnabled = true;
+
+        // Timer Loop
+        let lastFrameTime = 0;
+        let moveAccumulator = 0;
+
+        // Tampilkan High Score awal
+        lcdHighScoreEl.textContent = formatScore(highScore);
+
+        function formatScore(num) {
+            return num.toString().padStart(4, '0');
+        }
+
+        // ==========================================
+        // 3. SISTEM EFEK SUARA RETRO (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        /**
+         * Efek suara "cingg" (denting nada tinggi jernih bergaya retro monofonik dengan resonansi halus)
+         */
+        function playCinggSound() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+
+                // Oscillator utama untuk nada denting tinggi ("cing-")
+                const osc1 = audioCtx.createOscillator();
+                const gain1 = audioCtx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(1567.98, now); // Nada G6 jernih
+                osc1.frequency.exponentialRampToValueAtTime(2093.00, now + 0.055); // Naik cepat ke C7 ("cingg!")
+
+                gain1.gain.setValueAtTime(0.001, now);
+                gain1.gain.linearRampToValueAtTime(0.28, now + 0.015);
+                gain1.gain.exponentialRampToValueAtTime(0.0008, now + 0.42); // Resonansi ekor panjang ("-ggg")
+
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+
+                // Harmonik kedua untuk kilau metalik retro
+                const osc2 = audioCtx.createOscillator();
+                const gain2 = audioCtx.createGain();
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(3135.96, now); // Oktaf atas G7
+                osc2.frequency.exponentialRampToValueAtTime(4186.01, now + 0.055);
+
+                gain2.gain.setValueAtTime(0.001, now);
+                gain2.gain.linearRampToValueAtTime(0.11, now + 0.01);
+                gain2.gain.exponentialRampToValueAtTime(0.0005, now + 0.28);
+
+                osc2.connect(gain2);
+                gain2.connect(audioCtx.destination);
+
+                osc1.start(now);
+                osc1.stop(now + 0.43);
+                osc2.start(now);
+                osc2.stop(now + 0.3);
+            } catch (err) {
+                // Abaikan jika browser membatasi audio
+            }
+        }
+
+        // Bunyi klik keypad Nokia monofonik singkat
+        function playKeypadBeep(key) {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                // Variasi frekuensi nada DTMF / monofonik khas tombol Nokia
+                const freqMap = {
+                    '1': 697, '2': 740, '3': 784,
+                    '4': 830, '5': 880, '6': 932,
+                    '7': 987, '8': 1046, '9': 1108,
+                    '*': 622, '0': 659, '#': 1174
+                };
+
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(freqMap[key] || 800, now);
+
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } catch (err) {}
+        }
+
+        // Melodi singkat saat memulai permainan
+        function playStartTune() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                    gain.gain.setValueAtTime(0.08, now + idx * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.055);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.06);
+                    osc.stop(now + idx * 0.06 + 0.06);
+                });
+            } catch (err) {}
+        }
+
+        // Nada Game Over khas HP Nokia jadul
+        function playGameOverTune() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const notes = [440, 392, 349.23, 261.63];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                    gain.gain.setValueAtTime(0.11, now + idx * 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.11);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.12);
+                    osc.stop(now + idx * 0.12 + 0.12);
+                });
+            } catch (err) {}
+        }
+
+        muteBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            muteIcon.textContent = soundEnabled ? '🔊' : '🔇';
+            muteLabel.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+        });
+
+        // ==========================================
+        // 4. RESPONSIVE CANVAS PIXEL SCALING
+        // ==========================================
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const size = Math.min(container.clientWidth, container.clientHeight);
+            // Gunakan kelipatan GRID_SIZE agar setiap sel piksel tajam tanpa blur
+            const snappedSize = Math.floor(size / GRID_SIZE) * GRID_SIZE;
+            canvas.width = Math.max(200, snappedSize);
+            canvas.height = Math.max(200, snappedSize);
+            renderGame();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // ==========================================
+        // 5. LOGIKA PERMAINAN ULAR & BOLA
+        // ==========================================
+        function initNewGame() {
+            // Ular dimulai dengan panjang 4 segmen di tengah arena persegi kosong
+            const startY = Math.floor(GRID_SIZE / 2);
+            snake = [
+                { x: 7, y: startY }, // Kepala
+                { x: 6, y: startY },
+                { x: 5, y: startY },
+                { x: 4, y: startY }  // Ekor
+            ];
+
+            currentDir = { x: 1, y: 0 };
+            inputQueue = [];
+            score = 0;
+            ballsEaten = 0;
+
+            updateHUD();
+            updateDirectionLabel();
+            spawnBall();
+
+            // Sembunyikan overlay lain
+            screenInstructions.classList.add('hidden');
+            screenPause.classList.add('hidden');
+            screenGameover.classList.add('hidden');
+            lcdStatusBadge.classList.add('hidden');
+
+            gameState = 'PLAYING';
+            lastFrameTime = performance.now();
+            moveAccumulator = 0;
+
+            playStartTune();
+            renderGame();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Memunculkan objek bola di posisi acak yang tidak bertumpuk dengan tubuh ular
+        function spawnBall() {
+            const emptyCells = [];
+            for (let y = 0; y < GRID_SIZE; y++) {
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    const isOnSnake = snake.some(seg => seg.x === x && seg.y === y);
+                    if (!isOnSnake) {
+                        emptyCells.push({ x, y });
+                    }
+                }
+            }
+            if (emptyCells.length > 0) {
+                ball = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+            }
+        }
+
+        /**
+         * Mengatur perubahan arah ular dengan aturan ketat:
+         * - Hanya 4 arah (Atas, Bawah, Kiri, Kanan)
+         * - Tidak bisa berbalik arah 180 derajat secara langsung!
+         *   Contoh: Jika ular menghadap/mengarah ke atas (y = -1), analog 8 (bawah, y = 1) diabaikan.
+         */
+        function requestDirectionChange(newDx, newDy) {
+            if (gameState !== 'PLAYING') return;
+
+            // Tentukan arah referensi terakhir (dari antrean input jika ada, atau arah gerak saat ini)
+            const lastPlannedDir = inputQueue.length > 0
+                ? inputQueue[inputQueue.length - 1]
+                : currentDir;
+
+            // Blokir jika arah sama persis
+            if (newDx === lastPlannedDir.x && newDy === lastPlannedDir.y) {
+                return;
+            }
+
+            // Blokir keras jika arah berlawanan 180 derajat (misal: atas vs bawah, kiri vs kanan)
+            if (newDx === -lastPlannedDir.x && newDy === -lastPlannedDir.y) {
+                return;
+            }
+
+            // Batasi antrean maksimal 2 langkah agar responsif namun tetap terkendali
+            if (inputQueue.length < 2) {
+                inputQueue.push({ x: newDx, y: newDy });
+            }
+        }
+
+        function togglePause() {
+            if (gameState === 'PLAYING') {
+                gameState = 'PAUSED';
+                screenPause.classList.remove('hidden');
+                lcdStatusBadge.classList.remove('hidden');
+            } else if (gameState === 'PAUSED') {
+                gameState = 'PLAYING';
+                screenPause.classList.add('hidden');
+                lcdStatusBadge.classList.add('hidden');
+                lastFrameTime = performance.now();
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        function updateDirectionLabel() {
+            if (currentDir.y === -1) lcdDirIndicator.textContent = 'ARAH: ATAS ▲';
+            else if (currentDir.y === 1) lcdDirIndicator.textContent = 'ARAH: BAWAH ▼';
+            else if (currentDir.x === -1) lcdDirIndicator.textContent = 'ARAH: KIRI ◄';
+            else if (currentDir.x === 1) lcdDirIndicator.textContent = 'ARAH: KANAN ►';
+        }
+
+        function stepSnake() {
+            // Ambil arah berikutnya dari antrean jika tersedia
+            if (inputQueue.length > 0) {
+                const nextDir = inputQueue.shift();
+                // Validasi ganda agar tidak pernah berbalik arah 180 derajat
+                if (!(nextDir.x === -currentDir.x && nextDir.y === -currentDir.y)) {
+                    currentDir = nextDir;
+                    updateDirectionLabel();
+                }
+            }
+
+            const head = snake[0];
+            // Hitung posisi kepala baru dengan fitur wrap-around (menembus tepi kotak & muncul di sisi lawan pada baris/kolom sama)
+            const wrappedX = (head.x + currentDir.x + GRID_SIZE) % GRID_SIZE;
+            const wrappedY = (head.y + currentDir.y + GRID_SIZE) % GRID_SIZE;
+
+            const newHead = {
+                x: wrappedX,
+                y: wrappedY
+            };
+
+            // Cek apakah kepala memakan bola pada langkah ini
+            const willEatBall = (newHead.x === ball.x && newHead.y === ball.y);
+
+            // Cek tabrakan dengan tubuh ular sendiri (satu-satunya kondisi Game Over)
+            // Jika tidak memakan bola, ekor paling ujung akan bergeser maju sehingga aman dilewati
+            const bodyToCheck = willEatBall ? snake : snake.slice(0, snake.length - 1);
+            const hitSelf = bodyToCheck.some(seg => seg.x === newHead.x && seg.y === newHead.y);
+
+            if (hitSelf) {
+                triggerGameOver('MENABRAK TUBUH SENDIRI');
+                return;
+            }
+
+            // Tambahkan kepala baru
+            snake.unshift(newHead);
+
+            if (willEatBall) {
+                // Ular bertambah panjang (ekor tidak dihapus), skor +240, bunyi "cingg"
+                score += POINTS_PER_BALL;
+                ballsEaten++;
+                playCinggSound();
+                updateHUD();
+                spawnBall();
+            } else {
+                // Hapus ujung ekor agar panjang tetap saat bergerak biasa
+                snake.pop();
+            }
+        }
+
+        function updateHUD() {
+            lcdScoreEl.textContent = formatScore(score);
+
+            if (score > highScore) {
+                highScore = score;
+                lcdHighScoreEl.textContent = formatScore(highScore);
+                localStorage.setItem('nokiaSnakeHighScore', highScore.toString());
+            }
+        }
+
+        function triggerGameOver(reasonText) {
+            gameState = 'GAMEOVER';
+            playGameOverTune();
+
+            const isNewRecord = (score > 0 && score >= highScore);
+            if (isNewRecord) {
+                newHighScoreBanner.classList.remove('hidden');
+            } else {
+                newHighScoreBanner.classList.add('hidden');
+            }
+
+            gameoverReasonEl.textContent = reasonText;
+            finalScoreEl.textContent = score.toLocaleString('id-ID');
+            finalBallsEl.textContent = ballsEaten;
+            finalHighScoreEl.textContent = highScore.toLocaleString('id-ID');
+
+            screenGameover.classList.remove('hidden');
+            renderGame();
+        }
+
+        // ==========================================
+        // 6. RENDERING GRAFIS PIXEL LCD RETRO
+        // ==========================================
+        function renderGame() {
+            const w = canvas.width;
+            const h = canvas.height;
+            const cellSize = w / GRID_SIZE;
+
+            // 1. Bersihkan layar dengan warna putih kekuningan LCD
+            ctx.fillStyle = LCD_BG_COLOR;
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Gambar garis tepi putus-putus arena persegi (menandakan tepi kotak dapat ditembus)
+            ctx.save();
+            ctx.strokeStyle = PIXEL_DARK;
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(1, 1, w - 2, h - 2);
+            ctx.restore();
+
+            // 3. Gambar titik grid piksel samar di dalam arena kosong
+            ctx.fillStyle = PIXEL_FAINT;
+            for (let gx = 0; gx < GRID_SIZE; gx++) {
+                for (let gy = 0; gy < GRID_SIZE; gy++) {
+                    ctx.fillRect(
+                        gx * cellSize + cellSize * 0.45,
+                        gy * cellSize + cellSize * 0.45,
+                        Math.max(1, cellSize * 0.1),
+                        Math.max(1, cellSize * 0.1)
+                    );
+                }
+            }
+
+            // 4. Gambar Objek Target (Bola Pixel Klasik)
+            drawPixelBall(ball.x, ball.y, cellSize);
+
+            // 5. Gambar Ular Pixel Klasik
+            drawPixelSnake(cellSize);
+        }
+
+        // Menggambar objek bola bergaya piksel monokrom
+        function drawPixelBall(gx, gy, cellSize) {
+            const x = gx * cellSize;
+            const y = gy * cellSize;
+            const p = cellSize / 5; // Sub-grid 5x5 piksel di dalam 1 sel
+
+            ctx.fillStyle = PIXEL_DARK;
+
+            // Pola bola pixel bulat (pola plus/lingkaran 5x5)
+            // Baris atas & bawah (3 piksel tengah)
+            ctx.fillRect(x + p, y + p * 0.4, p * 3, p * 0.9);
+            ctx.fillRect(x + p, y + p * 3.7, p * 3, p * 0.9);
+            // Bagian tengah melebar (5 piksel)
+            ctx.fillRect(x + p * 0.4, y + p * 1.2, p * 4.2, p * 2.6);
+
+            // Titik kilau piksel putih kekuningan di dalam bola agar terlihat seperti bola
+            ctx.fillStyle = LCD_BG_COLOR;
+            ctx.fillRect(x + p * 1.5, y + p * 1.5, p * 0.9, p * 0.9);
+        }
+
+        // Menggambar ular dalam bentuk segmen kotak piksel klasik Nokia
+        function drawPixelSnake(cellSize) {
+            const gap = Math.max(1, Math.floor(cellSize * 0.1));
+
+            snake.forEach((seg, index) => {
+                const x = seg.x * cellSize;
+                const y = seg.y * cellSize;
+
+                ctx.fillStyle = PIXEL_DARK;
+
+                if (index === 0) {
+                    // Kepala Ular Pixel (sedikit lebih penuh & memiliki mata piksel)
+                    ctx.fillRect(x + 0.5, y + 0.5, cellSize - 1, cellSize - 1);
+
+                    // Mata piksel putih kekuningan sesuai arah hadap
+                    ctx.fillStyle = LCD_BG_COLOR;
+                    const eyeSize = Math.max(2, Math.floor(cellSize * 0.22));
+                    if (currentDir.x === 1) {
+                        // Menghadap Kanan
+                        ctx.fillRect(x + cellSize * 0.6, y + cellSize * 0.2, eyeSize, eyeSize);
+                        ctx.fillRect(x + cellSize * 0.6, y + cellSize * 0.6, eyeSize, eyeSize);
+                    } else if (currentDir.x === -1) {
+                        // Menghadap Kiri
+                        ctx.fillRect(x + cellSize * 0.2, y + cellSize * 0.2, eyeSize, eyeSize);
+                        ctx.fillRect(x + cellSize * 0.2, y + cellSize * 0.6, eyeSize, eyeSize);
+                    } else if (currentDir.y === -1) {
+                        // Menghadap Atas
+                        ctx.fillRect(x + cellSize * 0.2, y + cellSize * 0.2, eyeSize, eyeSize);
+                        ctx.fillRect(x + cellSize * 0.6, y + cellSize * 0.2, eyeSize, eyeSize);
+                    } else {
+                        // Menghadap Bawah
+                        ctx.fillRect(x + cellSize * 0.2, y + cellSize * 0.6, eyeSize, eyeSize);
+                        ctx.fillRect(x + cellSize * 0.6, y + cellSize * 0.6, eyeSize, eyeSize);
+                    }
+                } else {
+                    // Badan Ular Pixel dengan corak kotak retro Nokia
+                    ctx.fillRect(
+                        x + gap,
+                        y + gap,
+                        cellSize - gap * 2,
+                        cellSize - gap * 2
+                    );
+
+                    // Detail piksel tengah pada tiap segmen tubuh agar khas Snake 3310
+                    if (index % 2 === 1 && cellSize >= 10) {
+                        ctx.fillStyle = LCD_BG_COLOR;
+                        const inner = Math.max(2, Math.floor(cellSize * 0.24));
+                        ctx.fillRect(
+                            x + (cellSize - inner) / 2,
+                            y + (cellSize - inner) / 2,
+                            inner,
+                            inner
+                        );
+                    }
+                }
+            });
+        }
+
+        // ==========================================
+        // 7. GAME LOOP UTAMA
+        // ==========================================
+        function gameLoop(timestamp) {
+            if (gameState !== 'PLAYING') return;
+
+            const deltaTime = timestamp - lastFrameTime;
+            lastFrameTime = timestamp;
+            moveAccumulator += deltaTime;
+
+            // Pertahankan kecepatan konstan 0.7x yang nyaman dimainkan
+            const currentInterval = BASE_MOVE_INTERVAL;
+
+            while (moveAccumulator >= currentInterval) {
+                moveAccumulator -= currentInterval;
+                stepSnake();
+                if (gameState !== 'PLAYING') return;
+            }
+
+            renderGame();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // ==========================================
+        // 8. KONTROL KEYPAD NOKIA & KEYBOARD FISIK
+        // ==========================================
+        function handleNokiaKeyInput(key) {
+            // Efek visual tombol tertekan di UI keypad
+            const matchingButtons = document.querySelectorAll(`[data-key="${key}"]`);
+            matchingButtons.forEach(btn => {
+                btn.classList.add('pressed');
+                setTimeout(() => btn.classList.remove('pressed'), 110);
+            });
+
+            playKeypadBeep(key);
+
+            switch (key) {
+                case '5':
+                    // Angka 5 untuk memulai permainan (dari layar petunjuk atau setelah Game Over)
+                    if (gameState === 'INSTRUCTIONS' || gameState === 'GAMEOVER') {
+                        initNewGame();
+                    }
+                    break;
+
+                case '7':
+                    // Angka 7 untuk Pause / Lanjutkan permainan
+                    if (gameState === 'PLAYING' || gameState === 'PAUSED') {
+                        togglePause();
+                    }
+                    break;
+
+                case '2':
+                    // Angka 2 untuk analog atas
+                    requestDirectionChange(0, -1);
+                    break;
+
+                case '8':
+                    // Angka 8 untuk analog bawah (otomatis diabaikan jika ular sedang menghadap ke atas)
+                    requestDirectionChange(0, 1);
+                    break;
+
+                case '4':
+                    // Angka 4 untuk analog kiri
+                    requestDirectionChange(-1, 0);
+                    break;
+
+                case '6':
+                    // Angka 6 untuk analog kanan
+                    requestDirectionChange(1, 0);
+                    break;
+            }
+        }
+
+        // Pasang event listener klik/sentuh untuk semua tombol pada keypad Nokia
+        document.querySelectorAll('[data-key]').forEach(btn => {
+            btn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                const key = btn.getAttribute('data-key');
+                handleNokiaKeyInput(key);
+            });
+        });
+
+        // Dukungan tombol keyboard fisik (Angka 0-9, *, # serta tombol Panah)
+        window.addEventListener('keydown', (e) => {
+            const k = e.key;
+
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(k)) {
+                e.preventDefault();
+            }
+
+            if (['0','1','2','3','4','5','6','7','8','9','*','#'].includes(k)) {
+                handleNokiaKeyInput(k);
+            } else if (k === 'ArrowUp' || k.toLowerCase() === 'w') {
+                handleNokiaKeyInput('2');
+            } else if (k === 'ArrowDown' || k.toLowerCase() === 's') {
+                handleNokiaKeyInput('8');
+            } else if (k === 'ArrowLeft' || k.toLowerCase() === 'a') {
+                handleNokiaKeyInput('4');
+            } else if (k === 'ArrowRight' || k.toLowerCase() === 'd') {
+                handleNokiaKeyInput('6');
+            } else if (k === 'Enter' || k === ' ') {
+                handleNokiaKeyInput('5');
+            } else if (k.toLowerCase() === 'p') {
+                handleNokiaKeyInput('7');
+            }
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function () {
+            resizeCanvas();
+        };
+    </script>
+</body>
+</html>
